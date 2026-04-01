@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Assistant", "Heebo", sans-serif;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .markdown-body {
+    @apply text-right leading-relaxed space-y-4;
+  }
+  
+  .markdown-body p {
+    @apply mb-4;
+  }
+  
+  .markdown-body ul, .markdown-body ol {
+    @apply mr-6 mb-4 list-disc;
+  }
+  
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    @apply font-bold mt-6 mb-2;
+  }
+  
+  .markdown-body h1 { @apply text-2xl; }
+  .markdown-body h2 { @apply text-xl; }
+  .markdown-body h3 { @apply text-lg; }
+  
+  .markdown-body code {
+    @apply bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm;
+  }
+  
+  .markdown-body pre {
+    @apply bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto my-4 font-mono text-sm;
+  }
+  
+  .markdown-body blockquote {
+    @apply border-r-4 border-indigo-500 pr-4 italic text-gray-600 my-4;
+  }
+}
+

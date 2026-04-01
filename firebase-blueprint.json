@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "tokensUsed": { "type": "integer" },
+        "lastLogin": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "chats": {
+      "title": "Chat Session",
+      "description": "A conversation session for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "createdAt"]
+    },
+    "messages": {
+      "title": "Chat Message",
+      "description": "Individual messages within a chat.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "tokens": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "role", "content", "createdAt"]
+    },
+    "logs": {
+      "title": "System Log",
+      "description": "Audit logs for admin monitoring.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "timestamp"]
+    },
+    "todo": {
+      "title": "TODO Item",
+      "description": "Future upgrades and tracking.",
+      "type": "object",
+      "properties": {
+        "task": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "version": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["task", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "users", "description": "User profiles" },
+    "/chats/{chatId}": { "schema": "chats", "description": "Chat sessions" },
+    "/chats/{chatId}/messages/{messageId}": { "schema": "messages", "description": "Messages in a chat" },
+    "/logs/{logId}": { "schema": "logs", "description": "Admin logs" },
+    "/todo/{todoId}": { "schema": "todo", "description": "System TODOs" }
+  }
+}
